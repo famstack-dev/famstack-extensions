@@ -13,9 +13,9 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     env:
-      # The famstack the extensions are built against: 0.5 is still on its
-      # integration branch. Switch to main once 0.5.0 is released.
-      FAMSTACK_REF: feature/0.5.0-beta.1
+      # The famstack the extensions are built against: its main, because
+      # releases are cut from there.
+      FAMSTACK_REF: main
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +26,15 @@ jobs:
           path: .famstack
 
       - uses: astral-sh/setup-uv@v5
+
+      # A push to main has no PR title, so the step runs on pull requests only.
+      # The title travels in the environment, never inline, because it is
+      # untrusted text.
+      - name: Check the PR title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: script/check-title
 
       - name: script/cibuild
         env:
