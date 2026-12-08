@@ -3,6 +3,7 @@
 #
 #   FAMSTACK_REPO=<famstack checkout> script/cibuild
 #
+# 0. The CI scripts' own tests (script/tests).
 # 1. Every extension's manifest (script/check-manifests.py).
 # 2. Every extension's tests, through famstack's extension lane
 #    (`script/test extension <folder>` in FAMSTACK_REPO): an extension runs
@@ -15,11 +16,16 @@ cd "$(dirname "$0")/.."
 : "${FAMSTACK_REPO:?Set FAMSTACK_REPO to a famstack checkout}"
 export FAMSTACK_REPO
 
+script/test
+
 run() { uv run --quiet --project "$FAMSTACK_REPO" --extra test "$@"; }
 
 run python script/check-manifests.py "$FAMSTACK_REPO"
 
+# Only extensions (a folder with a stacklet.toml): script/tests holds the
+# repo's own tests, which script/test above already ran.
 for tests in */tests; do
+    [ -f "${tests%/tests}/stacklet.toml" ] || continue
     echo "== ${tests%/tests}"
     "$FAMSTACK_REPO/script/test" extension "$PWD/${tests%/tests}" -q
 done

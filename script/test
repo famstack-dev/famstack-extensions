@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# script/test: the repo's own tests, the ones that need no famstack checkout.
+#
+#   script/test
+#
+# They cover the CI title check, the workflow wiring and CONTRIBUTING.md
+# (script/tests). An extension's tests run inside famstack instead, through
+# script/cibuild (docs/testing.md).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec python3 -m unittest discover -s script/tests "$@"

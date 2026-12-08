@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# script/check-title: check a PR title by the shared commit-title standard.
+#
+#   PR_TITLE="feat(hue): call up a scene by room" script/check-title
+#   script/check-title "feat(hue): call up a scene by room"
+#
+# CI passes the title in PR_TITLE (never inline in the workflow, because a
+# title is untrusted text). With no title, as on a push to main or on a
+# laptop, the check skips. It prints the checker's ERROR and NOTE lines and
+# exits 1 on an ERROR. The project name is named so a title that repeats
+# it fails, as the standard says.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+title="${1:-${PR_TITLE:-}}"
+if [ -z "$title" ]; then
+    echo "check-title: no PR title, skipped"
+    exit 0
+fi
+
+exec uv run --quiet .claude/skills/commit-messages/commit_messages.py \
+    title "$title" --project famstack-extensions

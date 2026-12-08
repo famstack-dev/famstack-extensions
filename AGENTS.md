@@ -63,3 +63,8 @@ attribution: no `Co-Authored-By` for an AI, no "Generated with" line.
 ```
 FAMSTACK_REPO=<famstack checkout> script/cibuild
 ```
+
+## Titles
+
+A PR title is a commit title: follow the `commit-messages` skill in
+`.claude/skills/commit-messages/`. CI runs `script/check-title` on it.
