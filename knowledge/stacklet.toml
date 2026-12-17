@@ -1,0 +1,51 @@
+# knowledge: general questions answered from offline wikis on the family's own server.
+#
+# An extension stacklet: `stack extensions add knowledge` copies it into the
+# instance's extension directory. It runs one container, kiwix-serve, which
+# serves Kiwix ZIM files (Wikipedia, Klexikon, Kochwiki, DIY and garden Q&A):
+# in the browser for people, over HTTP search for `ask`.
+#
+#   ./stack up knowledge
+#   ./stack knowledge ask "Warum ist der Himmel blau?"   an answer with the articles it used
+#   ./stack knowledge list                               what the enabled collections hold
+#   ./stack knowledge sync                               make the folder match collections.toml
+#
+# `ask` does its work in core's bot runner (`bot/cli_entrypoint.py`), `sync`
+# and `list` on the host. Which collections are downloaded is the family's
+# choice, in `<data_dir>/knowledge/collections.toml` (`hooks/on_install.py`
+# puts the first copy there).
+#
+# README.md says what it does, what it does not, and what was tested.
+
+id          = "knowledge"
+name        = "Offline knowledge"
+description = "Answer general questions from offline wikis on your own server"
+version     = "0.1.0"
+category    = "infrastructure"
+stage       = "incubating"
+port        = 42110
+
+hints = [
+    "Browse the collections at {url}",
+    "Ask: ./stack knowledge ask \"Warum ist der Himmel blau?\"",
+    "Choose collections in collections.toml, then run: ./stack knowledge sync",
+]
+
+# Pinned in docker-compose.yml: kiwix-serve's flags and its start script
+# change between releases, so an update is a decision.
+[upstream]
+image   = "ghcr.io/kiwix/kiwix-serve"
+channel = "none"
+
+[env.defaults]
+# The folder of ZIM files and collections.toml. The container reads it read-only.
+KNOWLEDGE_DATA_DIR = "{data_dir}/knowledge"
+# kiwix-serve on the stack network, where the bot runner's `ask` reaches it.
+KNOWLEDGE_URL = "http://stack-knowledge-serve:8080"
+# The same server as a browser reaches it: the base of each source's link.
+KNOWLEDGE_PUBLIC_URL = "{url}"
+
+[health]
+url     = "http://localhost:42110/catalog/v2/root.xml"
+expect  = "200"
+timeout = 60

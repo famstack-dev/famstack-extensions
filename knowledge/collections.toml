@@ -1,0 +1,106 @@
+# collections.toml: which offline collections this server downloads and serves.
+#
+# Set `enabled = true` to download a collection, `false` to delete its file,
+# then run:  ./stack knowledge sync
+# Each comment above a collection is its download size (an estimate).
+# `kiwix` is the book's name in the Kiwix catalog, with its flavour. The
+# other two lines say what the collection holds, for `./stack knowledge list`.
+# An update of the extension never replaces this file.
+
+# 18.6 GB
+[wikipedia]
+enabled  = false
+kiwix    = "wikipedia_de_all_nopic"
+contains = "The German Wikipedia, text only."
+answers  = "Almost any general question about people, places, science and history."
+
+# 5.8 GB
+[wikipedia-intros]
+enabled  = false
+kiwix    = "wikipedia_de_all_mini"
+contains = "The first paragraphs of every German Wikipedia article."
+answers  = "Short definitions and basic facts."
+
+# 12 MB
+[klexikon]
+enabled  = true
+kiwix    = "klexikon_de_all_nopic"
+contains = "Klexikon, an encyclopedia for children, in German."
+answers  = "Simple explanations of everyday things, nature and history."
+
+# 28 MB
+[kochwiki]
+enabled  = true
+kiwix    = "kochwiki.org_de_all_nopic"
+contains = "Kochwiki, a German cookbook."
+answers  = "How to cook a dish, and what goes into it."
+
+# 1.6 GB
+[wiktionary]
+enabled  = false
+kiwix    = "wiktionary_de_all_nopic"
+contains = "The German Wiktionary, a dictionary."
+answers  = "What a word means, and how it is spelled."
+
+# 0.2 GB
+[wikivoyage]
+enabled  = false
+kiwix    = "wikivoyage_de_all_nopic"
+contains = "The German Wikivoyage, a travel guide."
+answers  = "What to see and do on a trip."
+
+# 2.8 GB
+[wikibooks]
+enabled  = false
+kiwix    = "wikibooks_de_all_nopic"
+contains = "The German Wikibooks, free textbooks."
+answers  = "How to learn a subject step by step, and recipes."
+
+# 106 MB
+[woodworking]
+enabled  = false
+kiwix    = "woodworking.stackexchange.com_en_all"
+contains = "Questions and answers about woodworking, in English."
+answers  = "Which wood, tool or joint to use."
+
+# 58 MB
+[crafts]
+enabled  = false
+kiwix    = "crafts.stackexchange.com_en_all"
+contains = "Questions and answers about arts and crafts, in English."
+answers  = "How to sew, knit or paint."
+
+# 2.1 GB
+[diy]
+enabled  = false
+kiwix    = "diy.stackexchange.com_en_all"
+contains = "Questions and answers about home improvement, in English."
+answers  = "How to repair or build things."
+
+# 0.9 GB
+[gardening]
+enabled  = false
+kiwix    = "gardening.stackexchange.com_en_all"
+contains = "Questions and answers about gardening, in English."
+answers  = "How to grow, feed, prune and protect plants."
+
+# 0.11 GB
+[gardenology]
+enabled  = false
+kiwix    = "gardenology.org_en_all"
+contains = "Gardenology, articles about plants, in English."
+answers  = "What a plant needs and how to look after it."
+
+# 50 MB
+[lifehacks]
+enabled  = false
+kiwix    = "lifehacks.stackexchange.com_en_all"
+contains = "Questions and answers about everyday tricks, in English."
+answers  = "Small solutions for common household problems."
+
+# 4.3 GB
+[ifixit]
+enabled  = false
+kiwix    = "ifixit_en_all"
+contains = "iFixit repair guides, in English."
+answers  = "How to repair a phone, laptop or appliance."
