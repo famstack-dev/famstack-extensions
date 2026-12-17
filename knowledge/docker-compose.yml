@@ -1,0 +1,36 @@
+# docker-compose.yml: kiwix-serve, the offline wikis' server
+#
+# One service. kiwix-serve reads ZIM files, answers full-text search over
+# HTTP and serves each article as a page. It keeps no state and makes no
+# outbound request: the internet is only used by `stack knowledge sync`,
+# which downloads the files on the host.
+
+name: stack-knowledge
+
+services:
+  stack-knowledge-serve:
+    container_name: stack-knowledge-serve
+    # Pinned, because the flags below belong to this release.
+    image: ghcr.io/kiwix/kiwix-serve:${KNOWLEDGE_VERSION:-3.8.2}
+    networks:
+      - stack
+    # --skipInvalid: one damaged file, or an empty folder, would otherwise
+    #   stop the server, and with it every other collection.
+    # --nodatealiases: serve a book as /content/<name>, without its date.
+    #   A source's link then survives the download of a newer file.
+    # '*.zim': the image's start script expands it to every ZIM in /data.
+    #   A download in progress is `<file>.zim.part` and does not match.
+    command: ["--skipInvalid", "--nodatealiases", "*.zim"]
+    volumes:
+      # Read-only: files come and go through `stack knowledge sync`, never
+      # through the server.
+      - ${KNOWLEDGE_DATA_DIR}:/data:ro
+    ports:
+      # 8080 is the image's internal listener. PORT_BIND_IP is set by the
+      # runtime: 0.0.0.0 in port mode, 127.0.0.1 in domain mode.
+      - "${PORT_BIND_IP:-127.0.0.1}:42110:8080"
+    restart: unless-stopped
+
+networks:
+  stack:
+    external: true
