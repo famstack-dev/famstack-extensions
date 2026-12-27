@@ -1,20 +1,22 @@
-# How the agent's runtime describes this extension's commands.
+# How an agent's runtime describes this extension's commands.
 #
-# An agent that runs `stack web ...` for a person (Stacky, on familiar) reads
-# this file: the status line it shows or says while the command runs, and
-# whether the command only reads. A command it does not find here counts as a
-# change, and the runtime then tells "That worked." after it, which is wrong
-# for a search. One entry per command, keyed by what follows `stack web`;
-# `{rest}` is the rest of the line, the question or the search words.
+# An agent that runs `stack web ...` for the family (Stacky) takes two things
+# from this file: the kind of a command, and the status line to show while it
+# runs. `live` is a read of data that changes. A command without an entry
+# counts as a change, and the runtime then says "Done." after a search.
+#
+# Each entry is named after the words that follow `stack web`. `{rest}` is the
+# question or the search words. famstack describes every field in
+# `stacklets/agent/familiar/toolbox/commands.py`.
 
 ["ask"]
-read = true
+kind = "live"
 takes = "rest"
 en = "Searching the web for “{rest}”…"
 de = "Suche im Netz nach „{rest}“…"
 
 ["search"]
-read = true
+kind = "live"
 takes = "rest"
 en = "Searching the web for “{rest}”…"
 de = "Suche im Netz nach „{rest}“…"
