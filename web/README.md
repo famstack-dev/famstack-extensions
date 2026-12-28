@@ -46,6 +46,14 @@ To ask a question, run:
 | Get fewer search results | `--count 5` (search) |
 | Give the model fewer sources | `--sources 4` (ask) |
 
+To let the Stacky agent search, add `"web"` to `allow` in the `[agent]` table of `stack.toml`:
+
+```toml
+allow = ["web"]
+```
+
+Then run `./stack up agent`. Stacky offers an extension's commands only when `[agent] allow` names them.
+
 ## When something goes wrong
 
 | You see | The cause | Do this |
