@@ -47,6 +47,8 @@ To let the Stacky agent ask, add this line to the `[agent]` table in `stack.toml
 allow = ["knowledge ask"]
 ```
 
+`cli/status.toml` tells the agent that `ask` and `list` only read and that `sync` changes the collections. It also holds the status line that the agent shows while a command runs.
+
 ## How to choose collections
 
 Open `collections.toml` in the `knowledge` folder of your data folder. Set `enabled = true` for each collection you want. Then run:
