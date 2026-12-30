@@ -1,0 +1,31 @@
+# How an agent's runtime describes this extension's commands.
+#
+# An agent that runs `stack knowledge ...` for the family (Stacky) takes two
+# things from this file: the kind of a command, and the status line to show
+# while it runs. `facts` is a read of things that do not change, on the
+# house's machine. A command without an entry counts as a change, and the
+# runtime then says "Done." after an answer.
+#
+# Each entry is named after the words that follow `stack knowledge`. `{rest}`
+# is the question. famstack describes every field in
+# `stacklets/agent/familiar/toolbox/commands.py`.
+
+["ask"]
+kind = "facts"
+takes = "rest"
+en = "Looking it up in the offline library: “{rest}”…"
+de = "Schlage in der Offline-Bibliothek nach: „{rest}“…"
+
+["list"]
+kind = "facts"
+en = "Looking at the offline collections…"
+de = "Schaue in die Offline-Sammlungen…"
+
+# `sync` downloads the enabled collections and deletes the disabled ones,
+# so it is a change.
+["sync"]
+kind = "action"
+en = "Updating the offline collections"
+de = "Aktualisiere die Offline-Sammlungen"
+done = {en = "The offline collections are up to date.", de = "Die Offline-Sammlungen sind aktuell."}
+failed = {en = "I could not update the offline collections.", de = "Die Offline-Sammlungen konnte ich nicht aktualisieren."}
