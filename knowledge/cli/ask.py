@@ -20,7 +20,11 @@ AI client and reaches kiwix-serve on the stack network. It needs the
 knowledge stacklet up for the articles and core up for the model.
 """
 
-HELP = "Ask a general question: answers from the house's offline encyclopedias, recipes, DIY and garden Q&A"
+# The agent picks a command by this line. The trigger words send a request to
+# look something up here even when the agent would answer from its own knowledge.
+HELP = ("Look up a general question in the house's offline encyclopedias (Wikipedia, Klexikon, recipes, DIY and "
+        "garden Q&A), also when someone says nachschlagen, Lexikon, Wissensdatenbank or look it up; "
+        "not the family's own notes, not the internet")
 
 import json
 

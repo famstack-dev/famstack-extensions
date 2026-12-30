@@ -13,7 +13,17 @@ This extension is not affiliated with Kiwix or with the owners of the wikis.
 - `./stack knowledge sync` downloads the collections you enable and deletes the ones you disable.
 - The articles are on port 42110 of your server, or at `knowledge.<your domain>` in domain mode.
 
-`ask` answers in the language of the question. It names the closest article when no article holds the answer. It says so when nothing matches.
+`ask` answers in the language of the question. It names the closest article when no article holds the answer. It says so when nothing matches. The answer lists only the articles it cites.
+
+## How `ask` finds the articles
+
+1. The model picks the collections that fit the question, at most three. It uses the `contains` and `answers` lines of `collections.toml`.
+2. The model writes keyword searches for each collection in the language of that collection. A German question about a chisel gets English searches in the woodworking Q&A.
+3. Wikipedia gets one search too, if the server holds it. A wrong pick then does not lose the answer.
+4. Kiwix-serve searches each collection. The article with the same title as the search comes first. Disambiguation pages, category pages and dictionary entries come last or are dropped.
+5. The model writes the answer from the five best articles.
+
+If the model cannot make a plan, `ask` searches the question itself in each language.
 
 ## How to install it
 

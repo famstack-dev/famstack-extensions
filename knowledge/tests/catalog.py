@@ -7,12 +7,17 @@ shape: a `name`, a `flavour` and an acquisition link ending in `.meta4`. The
 file itself comes with HTTP Range, because a resumed download depends on it.
 A file is made-up bytes, and kiwix-serve is not run here. The stand-in is the
 address in the instance's `[knowledge] catalog_url`.
+
+kiwix-serve (`kiwix.py`) answers on the same `httpserver` and has a catalog
+at the same path. `sync` always asks this one for a `name`, `ask` asks
+kiwix-serve's for all its books. The name in the query tells them apart.
 """
 
 from __future__ import annotations
 
 import re
 
+from pytest_httpserver.httpserver import QueryMatcher
 from werkzeug.wrappers import Response
 
 # kiwix setting (name and flavour) -> file name. Each book's content is
@@ -29,6 +34,13 @@ def content_of(kiwix: str) -> bytes:
     return ((kiwix + "|") * 2000).encode()
 
 
+class _ByName(QueryMatcher):
+    """Matches a query that asks for a book by its `name`."""
+
+    def get_comparing_values(self, request_query_string: bytes) -> tuple[bool, bool]:
+        return (b"name=" in request_query_string, True)
+
+
 class Catalog:
     """The catalog and its downloads on the test's `httpserver`."""
 
@@ -36,7 +48,7 @@ class Catalog:
         self.url = f"http://{httpserver.host}:{httpserver.port}"
         self._httpserver = httpserver
         self._breaks_after: int | None = None
-        httpserver.expect_request("/catalog/v2/entries").respond_with_handler(self._entries)
+        httpserver.expect_request("/catalog/v2/entries", query_string=_ByName()).respond_with_handler(self._entries)
         httpserver.expect_request(re.compile(r"^/zim/")).respond_with_handler(self._download)
 
     def breaks_after(self, size: int | None) -> None:

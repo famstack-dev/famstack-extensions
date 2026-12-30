@@ -61,7 +61,7 @@ answers  = "How to learn a subject step by step, and recipes."
 enabled  = false
 kiwix    = "woodworking.stackexchange.com_en_all"
 contains = "Questions and answers about woodworking, in English."
-answers  = "Which wood, tool or joint to use."
+answers  = "Which wood, tool, joint or finish to use, and how to sharpen and care for tools."
 
 # 58 MB
 [crafts]
